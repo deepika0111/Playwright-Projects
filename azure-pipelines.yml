@@ -9,35 +9,42 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
+  # Step 1: Install Node.js
   - task: NodeTool@0
     inputs:
       versionSpec: '22.x'
     displayName: 'Install Node.js'
 
+  # Step 2: Install dependencies
   - script: npm ci
-    displayName: 'Install dependencies'
+    displayName: 'Install npm dependencies'
 
-  - script: npx playwright install --with-deps chromium
+  # Step 3: Install all Playwright browsers
+  - script: npx playwright install --with-deps
     displayName: 'Install Playwright browsers'
 
-  - script: npx playwright test
+  # Step 4: Execute automated tests
+  - script: npm test
     displayName: 'Execute Playwright tests'
-    continueOnError: true
+    env:
+      CI: 'true'
 
+  # Step 5: Publish JUnit results
   - task: PublishTestResults@2
-    condition: always()
+    displayName: 'Publish JUnit Test Results'
+    condition: succeededOrFailed()
     inputs:
-      searchFolder: 'test-results'
       testResultsFormat: 'JUnit'
-      testResultsFiles: '**/junit.xml'
+      searchFolder: 'test-results'
+      testResultsFiles: 'junit.xml'
       mergeTestResults: true
       failTaskOnFailedTests: false
-    displayName: 'Publish test results'
 
+  # Step 6: Publish HTML report
   - task: PublishPipelineArtifact@1
-    condition: always()
+    displayName: 'Publish Playwright HTML Report'
+    condition: succeededOrFailed()
     inputs:
       targetPath: 'playwright-report'
       artifact: 'Playwright-HTML-Report'
       publishLocation: 'pipeline'
-    displayName: 'Publish HTML report'
