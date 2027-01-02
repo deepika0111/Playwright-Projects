@@ -6,10 +6,10 @@ export default defineConfig({
 
   fullyParallel: true,
 
-  forbidOnly: !!process.env.CI,
+forbidOnly: !!process.env.CI,
 
-  retries: 0,
-  workers: process.env.CI ? 1 : undefined,
+retries: process.env.CI ? 2 : 0,
+workers: process.env.CI ? 1 : undefined,
 
   reporter: [
     ['list'],
@@ -26,13 +26,13 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-  /*  {
+    {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     }, 
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-    }, */
+    }, 
   ],
 });

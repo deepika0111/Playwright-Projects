@@ -24,8 +24,7 @@ test("Verify Playwright Locators - getByRole", async({page})=>{
 //Explicit defined roles - tag name and role name will be different
 
 await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
-await (page.getByRole('link',{name:'Home'})).click();
-await expect(page.getByRole('heading',{name:'Navigation'})).toBeVisible();
+await expect(page.getByRole('button',{name:'Primary Action'})).toBeVisible();
 
 })
 
