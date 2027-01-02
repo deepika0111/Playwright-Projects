@@ -4,9 +4,9 @@ import {test, expect} from "@playwright/test";
 
 test('Verify the title of the page', async ({page})=> {
 
-await page.goto("https://www.automationexercise.com/");
+await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
 let title : string = await page.title()
 console.log("Title:", title);
-await expect(page).toHaveTitle("Automation Exercise");
+await expect(page).toHaveTitle("Automation Testing Practice");
 
 })

@@ -3,8 +3,8 @@ import {test, expect, Locator} from "@playwright/test";
 test("Verify Playwright Locators - GetByAltText",async({page})=>{
 //AltText will identify images (img/area tag)
 
-await page.goto("https://www.automationexercise.com/");
-const logo:Locator = page.getByAltText("Website for automation practice");
+await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
+const logo:Locator = page.getByAltText("logo image");
 await expect(logo).toBeVisible();
 
 })
@@ -23,9 +23,9 @@ test("Verify Playwright Locators - getByRole", async({page})=>{
 //Implicit defined roles - both tag name and role name will be same
 //Explicit defined roles - tag name and role name will be different
 
-await page.goto("https://www.automationexercise.com/");
-await (page.getByRole('link',{name:'Products'})).click();
-await expect(page.getByRole('heading',{name:'All Products'})).toBeVisible();
+await page.goto("https://testautomationpractice.blogspot.com/p/playwrightpractice.html");
+await (page.getByRole('link',{name:'Home'})).click();
+await expect(page.getByRole('heading',{name:'Navigation'})).toBeVisible();
 
 })
 
